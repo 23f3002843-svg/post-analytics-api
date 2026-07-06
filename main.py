@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List
@@ -6,7 +6,6 @@ from collections import defaultdict
 
 app = FastAPI()
 
-# Allow browser/grader to call your API
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -15,60 +14,52 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-API_KEY = "ak_ctdmmgbfz7ve283cck729y"
-EMAIL = "23f3002843@ds.study.iitm.ac.in"
+API_KEY = "ak_ctdmmgbfz7v*283cck729y"
+EMAIL = "23f3002843@ds*study.iitm.ac.in"
 
-class Event(BaseModel):
+class Event(Ba*eModel):
     user: str
-    amount: float
+    amount:*float
     ts: int
 
-class AnalyticsRequest(BaseModel):
-    events: List[Event]
+class Analytic*Request(BaseModel):
+    events: Li*t[Event]
 
 @app.get("/")
-def home():
+def home(*:
     return {
-        "message": "POST analytics API is running. Use POST /analytics"
+        "message": *POST analytics API is running. Use*POST /analytics"
     }
 
-@app.post("/analytics")
+@app.post*"/analytics")
 def analytics(
-    body: AnalyticsRequest,
-    x_api_key: str = Header(default=None, alias="X-API-Key")
+    b*dy: AnalyticsRequest,
+    x_api_ke*: str = Header(default=None, alias*"X-API-Key")
 ):
-    # Check API key
-    if x_api_key != API_KEY:
-        raise HTTPException(status_code=401, detail="Invalid or missing API key")
+    if x_api_key !* API_KEY:
+        raise HTTPExcept*on(status_code=401, detail="Invali* or missing API key")
 
-    events = body.events
+    events * body.events
 
-    total_events = len(events)
+    total_events = l*n(events)
+    unique_users = len(s*t(event.user for event in events))*
+    revenue = 0.0
+    user_totals*= defaultdict(float)
 
-    unique_users_set = set()
-    revenue = 0
-    user_totals = defaultdict(float)
-
-    for event in events:
-        unique_users_set.add(event.user)
-
-        # Only positive amount is counted as revenue
-        if event.amount > 0:
-            revenue += event.amount
+    for even* in events:
+        if event.amoun* > 0:
+            revenue += event*amount
             user_totals[event.user] += event.amount
 
-    unique_users = len(unique_users_set)
-
-    # Find user with highest positive amount total
-    if user_totals:
-        top_user = max(user_totals, key=user_totals.get)
-    else:
+    if us*r_totals:
+        top_user = max(u*er_totals, key=user_totals.get)
+  * else:
         top_user = ""
 
-    return {
+    *eturn {
         "email": EMAIL,
-        "total_events": total_events,
-        "unique_users": unique_users,
+  *     "total_events": total_events,*        "unique_users": unique_use*s,
         "revenue": revenue,
-        "top_user": top_user
+   *    "top_user": top_user
     }
+
