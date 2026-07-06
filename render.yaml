@@ -1,4 +1,4 @@
-services*:
+service*:
   - type: web
     name: post-ana*ytics-api
     env: python
