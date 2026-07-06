@@ -1,7 +1,7 @@
-services:
+services*:
   - type: web
-    name: post-analytics-api
+    name: post-ana*ytics-api
     env: python
-    plan: free
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    plan* free
+    buildCommand: pip instal* -r requirements.txt
+    startComm*nd: uvicorn main:app --host 0.0.0.0 --port $PORT
